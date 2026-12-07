@@ -113,9 +113,11 @@ function PhotoCard({ photo, eager }) {
       >{media}</a>
     );
   }
-  const transition = diveTransitions[photo.project.slug];
+  // Uni Link tiles are extra University photos — open the University page.
+  const targetSlug = photo.project.slug === 'uni-link' ? 'university' : photo.project.slug;
+  const transition = diveTransitions[targetSlug];
   if (transition) {
-    const path = `/work/${photo.project.slug}`;
+    const path = `/work/${targetSlug}`;
     return (
       <a
         href={path}

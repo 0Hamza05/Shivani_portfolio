@@ -604,6 +604,5 @@ export const projects = [
       '/images/university/optimised/uni-op-2.webp',
       '/images/university/optimised/uni-op-3.webp',
     ],
-    redirectUrl: 'https://example.com',
   }
 ];
