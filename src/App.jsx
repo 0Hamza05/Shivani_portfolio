@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Work from './pages/Work';
 import ProjectDetail from './pages/ProjectDetail';
+import NotFound from './pages/NotFound';
 import { TravelTransitionProvider } from './components/TravelTransitionOverlay';
 import { LondonTransitionProvider } from './components/LondonTransitionOverlay';
 import { DanceTransitionProvider } from './components/DanceTransitionOverlay';
@@ -34,6 +35,7 @@ export default function App() {
               <Route path="/work" element={<Work />} />
               <Route path="/work/:slug" element={<ProjectDetail />} />
               <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>
           <AnimatePresence>
