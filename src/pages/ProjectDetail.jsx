@@ -336,16 +336,26 @@ useEffect(() => {
 // ─── Polaroid Photo with board pin ───────────────────────────────────────────
 const PIN_COLORS = ['#e03a3a', '#3a7be0', '#27ae60', '#e0883a'];
 
-function PolaroidPhoto({ src, rotation = 0, pinColor = '#e03a3a' }) {
+function PolaroidPhoto({ src, rotation = 0, pinColor = '#e03a3a', alt = '', onZoom }) {
   const gid = useId();
   return (
-    <div style={{
-      transform: `rotate(${rotation}deg)`,
+    <motion.button
+      type="button"
+      onClick={() => onZoom?.(src)}
+      aria-label={alt ? `Enlarge photo: ${alt}` : 'Enlarge photo'}
+      whileHover={{ scale: 1.05, rotate: rotation * 0.5 }}
+      transition={{ type: 'spring', damping: 18, stiffness: 260 }}
+      style={{
+      rotate: rotation,
       transformOrigin: 'top center',
       position: 'relative',
       display: 'inline-block',
       filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.20))',
       flexShrink: 0,
+      border: 'none',
+      padding: 0,
+      background: 'none',
+      cursor: 'zoom-in',
     }}>
       {/* Paper clip hooked over the top edge */}
       <div style={{
@@ -386,7 +396,7 @@ function PolaroidPhoto({ src, rotation = 0, pinColor = '#e03a3a' }) {
       }}>
         <img
           src={src}
-          alt=""
+          alt={alt}
           loading="lazy"
           draggable={false}
           style={{
@@ -397,7 +407,7 @@ function PolaroidPhoto({ src, rotation = 0, pinColor = '#e03a3a' }) {
           }}
         />
       </div>
-    </div>
+    </motion.button>
   );
 }
 
@@ -552,12 +562,23 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find(p => p.slug === slug);
   const [activeImage, setActiveImage] = useState(null);
+  const [activeCaption, setActiveCaption] = useState(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 960);
   const londonTrailCycleRef = useRef(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setActiveImage(null);
+    setActiveCaption(null);
   }, [slug]);
+
+  // Close the enlarged photo with the Escape key.
+  useEffect(() => {
+    if (!activeImage) return;
+    const onKey = e => { if (e.key === 'Escape') setActiveImage(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeImage]);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 960);
@@ -856,8 +877,8 @@ export default function ProjectDetail() {
                 margin: '14px 0 20px 28px',
                 paddingTop: '14px',
               }}>
-                <PolaroidPhoto src={destination.photos[0]} rotation={rot1} pinColor={pinColor} />
-                <PolaroidPhoto src={destination.photos[1]} rotation={rot2} pinColor={pinColor} />
+                <PolaroidPhoto src={destination.photos[0]} rotation={rot1} pinColor={pinColor} alt={`${destination.title}, photo 1`} onZoom={src => { setActiveCaption(destination.title); setActiveImage(src); }} />
+                <PolaroidPhoto src={destination.photos[1]} rotation={rot2} pinColor={pinColor} alt={`${destination.title}, photo 2`} onZoom={src => { setActiveCaption(destination.title); setActiveImage(src); }} />
               </div>
             )}
 
@@ -881,8 +902,8 @@ export default function ProjectDetail() {
                 marginBottom: '24px',
                 paddingTop: '14px',
               }}>
-                <PolaroidPhoto src={destination.photos[0]} rotation={rot1} pinColor={pinColor} />
-                <PolaroidPhoto src={destination.photos[1]} rotation={rot2} pinColor={pinColor} />
+                <PolaroidPhoto src={destination.photos[0]} rotation={rot1} pinColor={pinColor} alt={`${destination.title}, photo 1`} onZoom={src => { setActiveCaption(destination.title); setActiveImage(src); }} />
+                <PolaroidPhoto src={destination.photos[1]} rotation={rot2} pinColor={pinColor} alt={`${destination.title}, photo 2`} onZoom={src => { setActiveCaption(destination.title); setActiveImage(src); }} />
               </div>
             )}
 
@@ -1020,9 +1041,9 @@ export default function ProjectDetail() {
                 fontFamily: "'EB Garamond', serif", 
                 fontSize: '1rem', 
                 color: 'var(--fg-dim)', 
-                letterSpacing: '0.05em' 
+                letterSpacing: '0.05em'
               }}>
-                {project.title}
+                {activeCaption || project.title}
               </div>
             </motion.div>
           </motion.div>
