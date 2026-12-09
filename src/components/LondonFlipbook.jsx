@@ -296,7 +296,7 @@ function CoverHalf({ side }) {
           </div>
           <div style={{ fontFamily: "'EB Garamond', serif", fontSize: 'clamp(1.5rem, 3.2vw, 2.3rem)', fontWeight: 400, color: 'rgba(240,232,215,0.96)', letterSpacing: '0.04em', lineHeight: 1.05 }}>Life in<br />London</div>
           <div style={{ width: 26, height: 1, background: 'rgba(220,180,120,0.5)', margin: '10px auto' }} />
-          <div style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: '0.68rem', letterSpacing: '0.16em', color: 'rgba(220,200,170,0.68)' }}>a travel journal</div>
+          <div style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: '0.68rem', letterSpacing: '0.16em', color: 'rgba(220,200,170,0.68)' }}>a home in pages</div>
         </div>
       )}
       {!isRight && <div style={{ position: 'absolute', right: 0, top: '15%', bottom: '15%', width: 2, background: 'rgba(220,180,120,0.16)' }} />}
@@ -384,8 +384,8 @@ function StoryModal({ item, onClose }) {
       <motion.div initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.97 }} transition={{ type: 'spring', stiffness: 240, damping: 26 }} onClick={(e) => e.stopPropagation()}
         style={{ position: 'relative', width: 'min(680px, 100%)', maxHeight: '86vh', overflowY: 'auto', background: C.page1, borderRadius: 18, boxShadow: '0 40px 100px rgba(20,12,6,0.5)' }}>
         <button onClick={onClose} aria-label="Close story" style={{ position: 'absolute', top: 14, right: 14, zIndex: 3, width: 38, height: 38, borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.9)', color: C.ink, fontSize: '1.3rem', cursor: 'pointer' }}>×</button>
-        <div style={{ width: '100%', height: 'clamp(200px, 32vh, 300px)', overflow: 'hidden', borderRadius: '18px 18px 0 0' }}>
-          <img src={item.src} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ width: '100%', display: 'flex', justifyContent: 'center', background: 'rgba(69, 42, 35, 0.06)', overflow: 'hidden', borderRadius: '18px 18px 0 0' }}>
+          <img src={item.src} alt={p.title} style={{ display: 'block', maxWidth: '100%', maxHeight: '55vh', width: 'auto', height: 'auto', objectFit: 'contain' }} />
         </div>
         <div style={{ padding: 'clamp(22px, 4vw, 38px)' }}>
           <h2 style={{ margin: '0 0 12px', fontFamily: "'Cote Lumiere'", fontWeight: 400, fontSize: 'clamp(1.8rem, 4.5vw, 2.7rem)', color: C.ink, lineHeight: 1 }}>{p.title}</h2>
@@ -450,7 +450,7 @@ export default function LondonFlipbook() {
       {/* Small tagline — the hero above already shows the page title */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         style={{ textAlign: 'center', marginBottom: 18, userSelect: 'none', pointerEvents: 'none' }}>
-        <div style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', letterSpacing: '0.14em', fontSize: 'clamp(0.82rem, 1.6vw, 0.98rem)', color: C.inkDim }}>a travel journal — turn the pages</div>
+        <div style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', letterSpacing: '0.14em', fontSize: 'clamp(0.82rem, 1.6vw, 0.98rem)', color: C.inkDim }}>a scrapbook of home — turn the pages</div>
       </motion.div>
 
       {/* Book */}

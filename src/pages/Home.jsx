@@ -58,6 +58,13 @@ function buildColumns(photos, numCols) {
   return cols;
 }
 
+// What a tile says on hover — the stage it opens, not its internal slug.
+function cardLabel(project) {
+  if (project.slug === 'uni-link') return 'University';
+  if (project.slug === 'family') return 'Life in India';
+  return project.title.replace(/\s*\n\s*/g, ' ');
+}
+
 // ─── Photo card ───────────────────────────────────────────────────────────────
 function PhotoCard({ photo, eager }) {
   const navigate = useNavigate();
@@ -72,7 +79,7 @@ function PhotoCard({ photo, eager }) {
     'university': triggerUniversityTransition,
   };
   const isVideo = VIDEO_RE.test(photo.imgUrl);
-  const media = isVideo ? (
+  const mediaEl = isVideo ? (
     <video
       src={photo.imgUrl}
       autoPlay loop muted playsInline preload="metadata"
@@ -87,6 +94,14 @@ function PhotoCard({ photo, eager }) {
       loading={eager ? 'eager' : 'lazy'}
       className="mc-media"
     />
+  );
+  const label = cardLabel(photo.project);
+  const external = Boolean(photo.project.redirectUrl || photo.project.youtubeUrl);
+  const media = (
+    <>
+      {mediaEl}
+      <span className="mc-label" aria-hidden="true">{label}{external ? ' ↗' : ' →'}</span>
+    </>
   );
 
   if (photo.project.redirectUrl) {
@@ -229,6 +244,7 @@ export default function Home() {
       <style>{`
         /* ── Card & media ── */
         .mc-card {
+          position: relative;
           display: block;
           border-radius: 8px;
           overflow: hidden;
@@ -243,6 +259,69 @@ export default function Home() {
           pointer-events: none;
           /* No filter transition — filter is not GPU-composited and triggers
              repaint on every one of the 420+ image elements on hover. */
+        }
+
+        /* Stage label: shown on hover / keyboard focus so visitors know each tile opens a story */
+        .mc-label {
+          position: absolute;
+          left: 0; right: 0; bottom: 0;
+          padding: 28px 14px 12px;
+          font-family: 'EB Garamond', serif;
+          font-size: 1.05rem;
+          letter-spacing: 0.02em;
+          color: #fffaf2;
+          background: linear-gradient(to top, rgba(30, 20, 14, 0.7), transparent);
+          opacity: 0;
+          transform: translateY(6px);
+          transition: opacity 250ms ease, transform 250ms ease;
+          pointer-events: none;
+        }
+        .mc-card:hover .mc-label,
+        .mc-card:focus-visible .mc-label {
+          opacity: 1;
+          transform: none;
+        }
+
+        /* ── Intro card ── */
+        .home-intro {
+          position: fixed;
+          left: 28px;
+          bottom: 28px;
+          z-index: 20;
+          max-width: 360px;
+          padding: 22px 26px 20px;
+          background: oklch(96% 0.02 58 / 0.94);
+          backdrop-filter: blur(8px);
+          border-radius: 6px;
+          box-shadow: 0 12px 40px rgba(69, 42, 35, 0.18);
+          color: var(--fg);
+        }
+        .home-intro h1 {
+          font-family: 'EB Garamond', serif;
+          font-weight: 400;
+          font-size: 2rem;
+          line-height: 1.05;
+          margin-bottom: 8px;
+        }
+        .home-intro h1 em { display: block; font-size: 0.6em; margin-top: 4px; }
+        .home-intro p {
+          font-family: 'EB Garamond', serif;
+          font-size: 1.08rem;
+          line-height: 1.5;
+          color: var(--fg-body);
+        }
+        .home-intro .hint {
+          margin-top: 10px;
+          font-family: 'Inter', sans-serif;
+          font-size: 0.72rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--fg-dim);
+        }
+        @media (max-width: 700px) {
+          .home-intro { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 16px 18px; }
+          .home-intro h1 { font-size: 1.6rem; }
+          .home-intro p { font-size: 1rem; }
         }
 
         /* Hover effects only on pointer devices — prevents paint overhead on touch/mobile */
@@ -336,6 +415,18 @@ export default function Home() {
           {renderColumns()}
         </div>
       </motion.div>
+
+      <motion.aside
+        className="home-intro"
+        aria-label="Introduction"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <h1>Shivani Pawar <em>a life in stages</em></h1>
+        <p>London-based, working in data privacy and cybersecurity. These photos are the stages that got me here.</p>
+        <p className="hint">{isMobile ? 'Tap' : 'Click'} any photo to read its story</p>
+      </motion.aside>
 
     </>
   );

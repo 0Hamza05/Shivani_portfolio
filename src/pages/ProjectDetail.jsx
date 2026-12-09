@@ -262,7 +262,7 @@ useEffect(() => {
                   justifyContent: 'space-between', 
                   alignItems: 'center', 
                   padding: '5px 4px 0 4px',
-                  fontFamily: "'Courier New', Courier, monospace",
+                  fontFamily: "'Inter', sans-serif",
                   fontSize: '0.62rem',
                   fontWeight: 'bold',
                   color: '#bf760d', // Vintage amber gold
@@ -449,7 +449,7 @@ function VoiceNotePlayer({ src }) {
     }}>
       {/* Label */}
       <div style={{
-        fontFamily: "'Courier New', Courier, monospace",
+        fontFamily: "'Inter', sans-serif",
         fontSize: '0.58rem',
         letterSpacing: '0.3em',
         color: '#bf760d',
@@ -530,7 +530,7 @@ function VoiceNotePlayer({ src }) {
           <div style={{
             display: 'flex',
             justifyContent: 'space-between',
-            fontFamily: "'Courier New', Courier, monospace",
+            fontFamily: "'Inter', sans-serif",
             fontSize: '0.62rem',
             color: 'var(--fg-dim)',
             letterSpacing: '0.05em',
@@ -844,7 +844,7 @@ export default function ProjectDetail() {
         marginLeft: isMobile ? "0" : "52%",
         display: "flex",
         flexDirection: "column",
-        gap: isMobile ? "64px" : "220px",
+        gap: isMobile ? "56px" : "96px",
         paddingTop: isMobile ? "40px" : "0",
         paddingBottom: "200px",
         paddingLeft: isMobile ? "24px" : "0",
@@ -861,7 +861,9 @@ export default function ProjectDetail() {
             key={destination.id}
             id={destination.id}
             style={{
-              minHeight: isMobile ? "50vh" : "90vh",
+              // Shorter sections: the old 90vh min-height left about a screen of
+              // empty cream between cities, so the page read as broken mid-scroll.
+              display: "flow-root",
               scrollMarginTop: isMobile
                 ? "calc(var(--nav-h) + max(56vw, 200px) + 24px)"
                 : "120px",
@@ -884,11 +886,12 @@ export default function ProjectDetail() {
 
             <h2
               style={{
-                fontFamily: "'Kind Avenue', 'EB Garamond', serif",
-                fontSize: isMobile ? "clamp(2rem, 8vw, 3rem)" : "clamp(2.8rem, 5vw, 5rem)",
+                fontFamily: "'EB Garamond', serif",
+                fontSize: isMobile ? "clamp(2rem, 8vw, 2.8rem)" : "clamp(2.6rem, 4vw, 3.6rem)",
                 fontWeight: "normal",
+                lineHeight: 1.1,
                 marginBottom: "24px",
-                color: "#2f6fd1",
+                color: "var(--fg)",
               }}
             >
               {destination.title}
@@ -913,9 +916,10 @@ export default function ProjectDetail() {
                   key={pIdx}
                   style={{
                     maxWidth: "700px",
-                    lineHeight: 1.9,
-                    color: "var(--fg-dim)",
-                    fontSize: isMobile ? "0.95rem" : "1.05rem",
+                    lineHeight: 1.75,
+                    color: "var(--fg-body)",
+                    fontFamily: "'EB Garamond', serif",
+                    fontSize: isMobile ? "1.1rem" : "1.2rem",
                     marginBottom: pIdx === destination.story.length - 1 ? 0 : "1.4em",
                   }}
                 >
@@ -926,9 +930,10 @@ export default function ProjectDetail() {
               <p
                 style={{
                   maxWidth: "700px",
-                  lineHeight: 1.9,
-                  color: "var(--fg-dim)",
-                  fontSize: isMobile ? "0.95rem" : "1.05rem",
+                  lineHeight: 1.75,
+                  color: "var(--fg-body)",
+                  fontFamily: "'EB Garamond', serif",
+                  fontSize: isMobile ? "1.1rem" : "1.2rem",
                 }}
               >
                 Cinematic travel story section for {destination.title}.
@@ -959,7 +964,7 @@ export default function ProjectDetail() {
             onMouseEnter={e => { e.target.style.color = 'var(--fg)'; e.target.style.borderColor = 'var(--fg)'; }} 
             onMouseLeave={e => { e.target.style.color = 'var(--fg-dim)'; e.target.style.borderColor = 'var(--border)'; }}
           >
-            BACK TO ALL PILLARS
+            ← Back to gallery
           </Link>
         </div>
       </div>

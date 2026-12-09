@@ -255,18 +255,18 @@ function Gallery3D({ onOpen }) {
       ` }} />
 
       {/* ── Labels ── */}
-      <div style={{ position: 'absolute', top: '22px', left: '50%', transform: 'translateX(-50%)', fontFamily: "'Courier New', monospace", fontSize: '0.56rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'oklch(60% 0.008 55)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+      <div style={{ position: 'absolute', top: '22px', left: '50%', transform: 'translateX(-50%)', fontFamily: "'Inter', sans-serif", fontSize: '0.56rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'oklch(60% 0.008 55)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
         Stage 10 · Volunteering · {CARDS.length} memories
       </div>
 
-      <div style={{ position: 'absolute', bottom: '26px', right: '32px', fontFamily: "'Courier New', monospace", fontSize: '0.54rem', letterSpacing: '0.16em', color: 'oklch(62% 0.008 55)', pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', bottom: '26px', right: '32px', fontFamily: "'Inter', sans-serif", fontSize: '0.54rem', letterSpacing: '0.16em', color: 'oklch(62% 0.008 55)', pointerEvents: 'none' }}>
         scroll or drag to explore · click to open
       </div>
 
       <Link
         to="/"
         onClick={e => e.stopPropagation()}
-        style={{ position: 'absolute', bottom: '26px', left: '32px', fontFamily: "'Courier New', monospace", fontSize: '0.56rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'oklch(52% 0.008 55)', textDecoration: 'none', transition: 'color 0.18s ease' }}
+        style={{ position: 'absolute', bottom: '26px', left: '32px', fontFamily: "'Inter', sans-serif", fontSize: '0.56rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'oklch(52% 0.008 55)', textDecoration: 'none', transition: 'color 0.18s ease' }}
         onMouseEnter={e => e.currentTarget.style.color = 'oklch(22% 0.006 55)'}
         onMouseLeave={e => e.currentTarget.style.color = 'oklch(52% 0.008 55)'}
       >
@@ -294,12 +294,12 @@ function FlatGrid({ onOpen }) {
             style={{ border: 'none', padding: '6px 6px 26px', background: '#fff', boxShadow: '0 4px 18px rgba(0,0,0,0.08)', textAlign: 'left' }}
           >
             <img src={card.opt} alt={card.title} loading={idx < 6 ? 'eager' : 'lazy'} draggable={false} style={{ width: '100%', height: '130px', objectFit: 'cover', display: 'block' }} />
-            <div style={{ marginTop: '7px', fontFamily: "'Courier New', monospace", fontSize: '0.48rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'oklch(56% 0.008 55)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{card.org}</div>
+            <div style={{ marginTop: '7px', fontFamily: "'Inter', sans-serif", fontSize: '0.48rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'oklch(56% 0.008 55)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{card.org}</div>
           </button>
         ))}
       </div>
       <div style={{ textAlign: 'center', marginTop: '48px' }}>
-        <Link to="/" style={{ fontFamily: "'Courier New', monospace", fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'oklch(52% 0.008 55)', textDecoration: 'none' }}>← All Pillars</Link>
+        <Link to="/" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'oklch(52% 0.008 55)', textDecoration: 'none' }}>← All Pillars</Link>
       </div>
     </div>
   );
@@ -358,7 +358,7 @@ function Modal({ openIdx, setOpenIdx }) {
                 .vg-nav-btn { position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:1px solid rgba(0,0,0,0.12); background:rgba(255,255,255,0.85); color:oklch(28% 0.008 55); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.9rem; backdrop-filter:blur(8px); transition:background 0.2s ease; }
                 .vg-nav-btn:hover { background:#fff; border-color:rgba(0,0,0,0.24); }
                 .vg-nav-btn:disabled { opacity:0; pointer-events:none; }
-                .vg-cnt-btn { background:none; border:none; font-family:'Courier New',monospace; font-size:0.6rem; letter-spacing:0.14em; cursor:pointer; padding:0; color:inherit; transition:opacity 0.18s ease; }
+                .vg-cnt-btn { background:none; border:none; font-family:'Inter',sans-serif; font-size:0.6rem; letter-spacing:0.14em; cursor:pointer; padding:0; color:inherit; transition:opacity 0.18s ease; }
                 .vg-cnt-btn:disabled { opacity:0.28; cursor:default; }
                 .vg-cnt-btn:not(:disabled):hover { opacity:0.6; }
               `}</style>
@@ -376,7 +376,7 @@ function Modal({ openIdx, setOpenIdx }) {
                 >✕</button>
               </div>
 
-              <div style={{ fontFamily: "'Courier New', monospace", fontSize: '0.54rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'oklch(56% 0.010 62)', marginBottom: '14px' }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.54rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'oklch(56% 0.010 62)', marginBottom: '14px' }}>
                 {card.org} · {card.date}
               </div>
 
@@ -388,7 +388,7 @@ function Modal({ openIdx, setOpenIdx }) {
                 {card.desc}
               </p>
 
-              <div style={{ borderTop: '1px solid oklch(90% 0.005 65)', paddingTop: '20px', marginTop: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: "'Courier New', monospace", fontSize: '0.6rem', letterSpacing: '0.12em', color: 'oklch(56% 0.008 55)' }}>
+              <div style={{ borderTop: '1px solid oklch(90% 0.005 65)', paddingTop: '20px', marginTop: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: "'Inter', sans-serif", fontSize: '0.6rem', letterSpacing: '0.12em', color: 'oklch(56% 0.008 55)' }}>
                 <span>{String(openIdx+1).padStart(2,'0')} / {String(CARDS.length).padStart(2,'0')}</span>
                 <span style={{ display: 'flex', gap: '18px' }}>
                   <button className="vg-cnt-btn" onClick={() => setOpenIdx(i => Math.max(i-1,0))} disabled={openIdx===0}>← PREV</button>

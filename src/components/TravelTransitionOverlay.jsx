@@ -46,7 +46,7 @@ function Flap({ target, lockAt, w, h, fs, active }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
     }}>
       <span key={ch + Math.random()} className="dep-flap" style={{
-        fontFamily: "'Courier New', ui-monospace, monospace", fontWeight: 700,
+        fontFamily: "'Inter', sans-serif", fontWeight: 700,
         fontSize: fs, color: INK, lineHeight: 1, letterSpacing: '0.02em',
       }}>{ch === ' ' ? ' ' : ch}</span>
       {/* centre seam */}
@@ -147,7 +147,7 @@ export function TravelTransitionProvider({ children }) {
           <motion.div
             animate={{ opacity: [1, 1, 0.15, 0.15] }}
             transition={{ duration: 1.1, repeat: Infinity, times: [0, 0.5, 0.55, 1] }}
-            style={{ color: INK_DIM, fontFamily: "'Courier New', monospace", fontSize: 'clamp(0.6rem,1.3vw,0.78rem)', letterSpacing: '0.3em' }}
+            style={{ color: INK_DIM, fontFamily: "'Inter', sans-serif", fontSize: 'clamp(0.6rem,1.3vw,0.78rem)', letterSpacing: '0.3em' }}
           >
             GATE 07 · ON TIME
           </motion.div>

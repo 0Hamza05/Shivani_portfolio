@@ -1,18 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
-@font-face {
-  font-family: 'Mocha';
-  src: url('./assets/fonts/mocha.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Kind Avenue';
-  src: url('./assets/fonts/kind-avenue.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
 @font-face {
   font-family: 'Cote Lumiere';
   src: url('/cote-lumiere-font/cote-lumiere.otf') format('opentype'),
@@ -32,6 +18,8 @@
   --bg: oklch(93% 0.025 58);
   --fg: #111111;
   --fg-dim: rgba(17, 17, 17, 0.6);
+  /* Body copy: dark warm ink, readable at arm's length on a laptop. */
+  --fg-body: #2e2724;
   --fg-hover: #000000;
   --accent: #FAFABE;
   --border: rgba(17, 17, 17, 0.08);

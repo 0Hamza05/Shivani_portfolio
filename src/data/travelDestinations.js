@@ -31,7 +31,7 @@ export const travelDestinations = [
     id: "prague",
     title: "Prague",
     mapPosition: { x: "34.58%", y: "40.55%" },
-    labelOffset: { x: 1.8, y: -0.9 },
+    labelOffset: { x: 1.6, y: 0.4 },
     photos: ["/images/travel/Prague/prague1_result.webp", "/images/travel/Prague/prague2_result.webp"],
   },
   {
@@ -52,7 +52,7 @@ export const travelDestinations = [
     id: "germany",
     title: "Germany",
     mapPosition: { x: "34.05%", y: "36.62%" },
-    labelOffset: { x: 0.7, y: -1.9 },
+    labelOffset: { x: 0.9, y: -1.6 },
     photos: ["/images/travel/travel-9.webp", "/images/travel/travel-10.webp"],
   },
   {
@@ -66,7 +66,7 @@ export const travelDestinations = [
     id: "amsterdam",
     title: "Amsterdam",
     mapPosition: { x: "29.78%", y: "36.83%" },
-    labelOffset: { x: -0.9, y: -1.8 },
+    labelOffset: { x: -1.6, y: -1.4 },
     photos: ["/images/travel/travel-13.webp", "/images/travel/travel-14.jpg"],
   },
   {

@@ -196,9 +196,12 @@ export default function Welcome({ onDismiss }) {
             initial={shouldReduceMotion ? false : { y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: shouldReduceMotion ? 0 : 0.5, duration: shouldReduceMotion ? 0 : 1 }}
-            style={{ fontFamily: "'EB Garamond', serif", fontSize: 'clamp(3rem, 6vw, 6rem)', fontWeight: 400, color: 'var(--fg)', letterSpacing: '0.05em', textTransform: 'lowercase' }}
+            style={{ fontFamily: "'EB Garamond', serif", fontSize: 'clamp(3rem, 6vw, 6rem)', fontWeight: 400, color: 'var(--fg)', letterSpacing: '0.02em', lineHeight: 1.05 }}
           >
-            welcome to my portfolio
+            Shivani Pawar
+            <span style={{ display: 'block', marginTop: '0.35em', fontStyle: 'italic', fontSize: '0.4em', letterSpacing: '0.04em' }}>
+              a life in stages
+            </span>
           </motion.h1>
         </div>
 

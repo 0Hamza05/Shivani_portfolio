@@ -216,8 +216,8 @@ function Vinyl({ pos, controllerRef }) {
       </div>
       <p style={{
         margin: 0,
-        fontFamily: "'Alex Brush', cursive",
-        fontSize: 'clamp(0.85rem, 1.7vh, 1.15rem)',
+        fontFamily: "'Cote Lumiere', cursive",
+        fontSize: 'clamp(0.95rem, 1.8vh, 1.2rem)',
         color: INK_DIM,
         whiteSpace: 'nowrap',
       }}>
@@ -513,7 +513,7 @@ export default function About() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '560px' }}
+          style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '600px' }}
         >
           <h1 style={{
             fontFamily: "'Cote Lumiere'",
@@ -527,12 +527,12 @@ export default function About() {
           </h1>
           <div style={{
             fontFamily: "'EB Garamond', serif",
-            fontSize: 'clamp(0.78rem, 1.75vh, 1.1rem)',
+            fontSize: 'clamp(1.05rem, 2.1vh, 1.2rem)',
             lineHeight: 1.55,
-            color: INK_DIM,
+            color: 'var(--fg-body)',
           }}>
             <p style={{ marginBottom: '0.6em' }}>Hey, this is Shivani! I hope you’ve enjoyed your time here and getting to know a little more about me.</p>
-            <p style={{ marginBottom: '0.6em' }}>I’m London-based, working in data privacy and cybersecurity. By every other hour, you’ll find me dancing, painting, experimenting in the kitchen, playing with someone’s dog, eating cake or stumbling into whatever new experience London has decided to offer that weekend.</p>
+            <p style={{ marginBottom: '0.6em' }}>I’m London-based, working in data privacy and cybersecurity. Every other hour, you’ll find me dancing, painting, experimenting in the kitchen, playing with someone’s dog, eating cake or stumbling into whatever new experience London has decided to offer that weekend.</p>
             <p style={{ marginBottom: '0.6em' }}>I believe in giving back through volunteering, through showing up and through using whatever I have to contribute something worthwhile.</p>
             <p>This is my world. Thank you for being part of it 👒</p>
           </div>

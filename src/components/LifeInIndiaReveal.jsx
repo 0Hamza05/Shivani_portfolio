@@ -498,8 +498,8 @@ function BlogPopup({ post, onClose }) {
         </button>
 
         {post.images[0] && (
-          <div style={{ width: '100%', height: '260px', overflow: 'hidden' }}>
-            <img src={post.images[0]} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div style={{ width: '100%', display: 'flex', justifyContent: 'center', background: 'rgba(69, 42, 35, 0.06)', overflow: 'hidden' }}>
+            <img src={post.images[0]} alt={post.title} style={{ display: 'block', maxWidth: '100%', maxHeight: '55vh', width: 'auto', height: 'auto', objectFit: 'contain' }} />
           </div>
         )}
 

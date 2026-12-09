@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -33,6 +33,9 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Work />} />
+              {/* Old misspelled URLs — keep any links already shared working */}
+              <Route path="/work/holi-deloite" element={<Navigate to="/work/holi-deloitte" replace />} />
+              <Route path="/work/acess-pass" element={<Navigate to="/work/access-pass" replace />} />
               <Route path="/work/:slug" element={<ProjectDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="*" element={<NotFound />} />

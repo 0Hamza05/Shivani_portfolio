@@ -269,7 +269,7 @@ function StoryModal({ piece, onClose }) {
           {piece.media.type === 'video' ? (
             <video src={piece.media.src} autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <img src={piece.media.src} alt={piece.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={piece.media.src} alt={piece.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%' }} />
           )}
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, transparent 40%, rgba(40,26,18,0.55)), linear-gradient(120deg, ${accent}, transparent 60%)`, opacity: 0.9, mixBlendMode: 'multiply' }} />
           <div style={{ position: 'absolute', left: '32px', bottom: '22px', right: '72px' }}>

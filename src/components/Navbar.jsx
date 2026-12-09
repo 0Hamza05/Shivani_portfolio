@@ -8,9 +8,11 @@ import { useTravelTransition } from './TravelTransitionOverlay';
 import { useUniversityTransition } from './UniversityTransitionOverlay';
 
 // ─── Color tokens ─────────────────────────────────────────────────────────────
-const LEMON       = '#FFF44F';
-const LEMON_DIM   = 'rgba(255, 244, 79, 0.88)';
-const LEMON_FAINT = 'rgba(255, 244, 79, 0.65)';
+// Cream bar, dark ink — the nav should sit quietly and let the photos lead.
+const INK       = 'var(--fg)';
+const INK_DIM   = 'rgba(17, 17, 17, 0.62)';
+const INK_FAINT = 'rgba(17, 17, 17, 0.45)';
+const SERIF     = "'EB Garamond', serif";
 
 // ─── Pillars ──────────────────────────────────────────────────────────────────
 const PILLAR_SLUGS = ['life-in-india', 'dance', 'travel', 'university', 'life-in-london', 'volunteering'];
@@ -55,151 +57,92 @@ export default function Navbar() {
   };
 
   const navLinkStyle = (active = false) => ({
-    fontFamily:      "'Mocha'",
-    fontSize:        '0.78rem',
-    letterSpacing:   '0.12em',
-    fontWeight:      400,
+    fontFamily:      SERIF,
+    fontSize:        '0.95rem',
+    letterSpacing:   '0.08em',
+    fontWeight:      active ? 500 : 400,
     textTransform:   'uppercase',
     whiteSpace:      'nowrap',
-    color:           active ? LEMON : LEMON_DIM,
-    transition:      'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease',
-    borderWidth:     '1px',
-    borderStyle:     'solid',
-    borderColor:     active ? 'rgba(255, 244, 79, 0.60)' : 'transparent',
-    padding:         '7px 11px 6px',
-    borderRadius:    '999px',
-    backgroundColor: active ? 'rgba(255, 244, 79, 0.15)' : 'transparent',
-    textShadow:      '0 1px 5px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9)',
+    color:           active ? INK : INK_DIM,
+    borderBottom:    active ? '1px solid var(--fg)' : '1px solid transparent',
+    padding:         '4px 2px 2px',
   });
+
+  const hover = {
+    onMouseEnter: e => { e.currentTarget.style.color = INK; },
+    onMouseLeave: e => { e.currentTarget.style.color = e.currentTarget.dataset.active === 'true' ? INK : INK_DIM; },
+  };
 
   return (
     <>
       <nav
         style={{
-          position:           'fixed',
-          top:                0,
-          left:               0,
-          right:              0,
-          zIndex:             100,
-          height:             'var(--nav-h)',
-          display:            'flex',
-          alignItems:         'center',
-          justifyContent:     'space-between',
-          padding:            '0 32px',
-          // Background image tiles horizontally to fill the full nav strip
-          backgroundImage:    'url(/background.png)',
-          backgroundRepeat:   'repeat-x',
-          backgroundSize:     '220px 220px',
-          backgroundPosition: 'top left',
-          backgroundColor:    '#111111',           // fallback if image fails
-          borderBottom:       scrolled
-            ? '1px solid rgba(255, 244, 79, 0.18)'
-            : '1px solid rgba(255, 244, 79, 0.08)',
-          boxShadow:          scrolled
-            ? '0 6px 24px rgba(0, 0, 0, 0.45)'
-            : '0 2px 14px rgba(0, 0, 0, 0.25)',
-          transition:         'box-shadow 0.4s ease, border-color 0.4s ease, filter 320ms ease',
+          position:        'fixed',
+          top:             0,
+          left:            0,
+          right:           0,
+          zIndex:          100,
+          height:          'var(--nav-h)',
+          display:         'flex',
+          alignItems:      'center',
+          justifyContent:  'space-between',
+          padding:         '0 32px',
+          backgroundColor: 'oklch(93% 0.025 58 / 0.92)',
+          backdropFilter:  'blur(8px)',
+          borderBottom:    scrolled ? '1px solid rgba(17, 17, 17, 0.12)' : '1px solid rgba(17, 17, 17, 0.06)',
+          boxShadow:       scrolled ? '0 4px 18px rgba(69, 42, 35, 0.08)' : 'none',
+          transition:      'box-shadow 0.4s ease, border-color 0.4s ease',
         }}
       >
         {/* Logo */}
         <Link
           to="/"
+          aria-label="Shivani — home"
           style={{
-            fontFamily:    "'Mocha'",
-            fontSize:      '2.0rem',
+            fontFamily:    SERIF,
+            fontStyle:     'italic',
+            fontSize:      '1.6rem',
             fontWeight:    400,
-            letterSpacing: '0.04em',
-            color:         LEMON,
-            opacity:       0.9,
-            transition:    'opacity 0.2s',
+            letterSpacing: '0.01em',
+            color:         INK,
             position:      'relative',
             zIndex:        101,
-            textShadow:    '0 1px 6px rgba(0, 0, 0, 0.6)',
           }}
-          onMouseEnter={e => e.target.style.opacity = 1}
-          onMouseLeave={e => e.target.style.opacity = 0.9}
         >
-          SP
+          Shivani
         </Link>
 
         {/* Desktop Links */}
         <div
-          style={{
-            display:         'flex',
-            gap:             '16px',
-            alignItems:      'center',
-            height:          'calc(100% - 16px)',
-            padding:         '0 16px',
-            borderRadius:    '999px',
-            backgroundColor: 'rgba(0, 0, 0, 0.32)',
-            backdropFilter:  'blur(6px)',
-          }}
+          style={{ display: 'flex', gap: '26px', alignItems: 'center' }}
           className="desktop-nav"
         >
-          {/* PILLARS */}
           {pillarLinks.map(proj => {
             const path = `/work/${proj.slug}`;
             const active = isActive(path);
-            const sharedHover = {
-              onMouseEnter: e => {
-                e.currentTarget.style.color = LEMON;
-                if (!active) {
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 244, 79, 0.08)';
-                  e.currentTarget.style.borderColor     = 'rgba(255, 244, 79, 0.35)';
-                }
-              },
-              onMouseLeave: e => {
-                e.currentTarget.style.color           = active ? LEMON : LEMON_DIM;
-                e.currentTarget.style.backgroundColor = active ? 'rgba(255, 244, 79, 0.15)' : 'transparent';
-                e.currentTarget.style.borderColor     = active ? 'rgba(255, 244, 79, 0.60)' : 'transparent';
-              },
-            };
             const transition = diveTransitions[proj.slug];
-            if (transition) {
-              return (
-                <a
-                  key={proj.id}
-                  href={path}
-                  style={navLinkStyle(active)}
-                  onClick={diveTo(path, transition)}
-                  {...sharedHover}
-                >
-                  {proj.title}
-                </a>
-              );
-            }
-            return (
-              <Link
-                key={proj.id}
-                to={path}
-                style={navLinkStyle(active)}
-                {...sharedHover}
-              >
-                {proj.title}
-              </Link>
+            const props = {
+              style: navLinkStyle(active),
+              'data-active': active,
+              'aria-current': active ? 'page' : undefined,
+              ...hover,
+            };
+            return transition ? (
+              <a key={proj.id} {...props} href={path} onClick={diveTo(path, transition)}>{proj.title}</a>
+            ) : (
+              <Link key={proj.id} {...props} to={path}>{proj.title}</Link>
             );
           })}
 
-          {/* ABOUT */}
           <Link
             to="/about"
             style={navLinkStyle(isActive('/about'))}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = LEMON;
-              if (!isActive('/about')) {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 244, 79, 0.08)';
-                e.currentTarget.style.borderColor     = 'rgba(255, 244, 79, 0.35)';
-              }
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color           = isActive('/about') ? LEMON : LEMON_DIM;
-              e.currentTarget.style.backgroundColor = isActive('/about') ? 'rgba(255, 244, 79, 0.15)' : 'transparent';
-              e.currentTarget.style.borderColor     = isActive('/about') ? 'rgba(255, 244, 79, 0.60)' : 'transparent';
-            }}
+            data-active={isActive('/about')}
+            aria-current={isActive('/about') ? 'page' : undefined}
+            {...hover}
           >
-            ABOUT
+            About
           </Link>
-
         </div>
 
         {/* Hamburger (mobile) */}
@@ -210,16 +153,17 @@ export default function Navbar() {
             background:    'none',
             border:        'none',
             cursor:        'pointer',
-            padding:       '4px',
+            padding:       '8px 4px',
             display:       'none',
             flexDirection: 'column',
             gap:           '5px',
           }}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
-          <span style={{ display: 'block', width: 22, height: 1, backgroundColor: LEMON, transition: 'all 0.3s', transform: menuOpen ? 'rotate(45deg) translate(4px, 4px)'  : 'none' }} />
-          <span style={{ display: 'block', width: 22, height: 1, backgroundColor: LEMON, transition: 'all 0.3s', opacity: menuOpen ? 0 : 1 }} />
-          <span style={{ display: 'block', width: 22, height: 1, backgroundColor: LEMON, transition: 'all 0.3s', transform: menuOpen ? 'rotate(-45deg) translate(4px, -4px)' : 'none' }} />
+          <span style={{ display: 'block', width: 22, height: 1.5, backgroundColor: INK, transition: 'all 0.3s', transform: menuOpen ? 'rotate(45deg) translate(4px, 4px)'  : 'none' }} />
+          <span style={{ display: 'block', width: 22, height: 1.5, backgroundColor: INK, transition: 'all 0.3s', opacity: menuOpen ? 0 : 1 }} />
+          <span style={{ display: 'block', width: 22, height: 1.5, backgroundColor: INK, transition: 'all 0.3s', transform: menuOpen ? 'rotate(-45deg) translate(4px, -4px)' : 'none' }} />
         </button>
       </nav>
 
@@ -232,87 +176,61 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
             style={{
-              position:           'fixed',
-              top:                'var(--nav-h)',
-              left:               0,
-              right:              0,
-              bottom:             0,
-              backgroundImage:    'url(/background.png)',
-              backgroundSize:     '200px auto',
-              backgroundColor:    '#111111',
-              zIndex:             99,
-              display:            'flex',
-              flexDirection:      'column',
-              alignItems:         'center',
-              padding:            '24px 32px',
+              position:        'fixed',
+              top:             'var(--nav-h)',
+              left:            0,
+              right:           0,
+              bottom:          0,
+              backgroundColor: 'var(--bg)',
+              zIndex:          99,
+              display:         'flex',
+              flexDirection:   'column',
+              alignItems:      'center',
+              padding:         '24px 32px',
             }}
           >
             <div style={{
               display:       'flex',
               flexDirection: 'column',
               alignItems:    'center',
-              gap:           '24px',
+              gap:           '14px',
               width:         '100%',
               maxHeight:     '90%',
               overflowY:     'auto',
-              paddingBottom: '40px',
+              padding:       '16px 0 40px',
             }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', margin: '16px 0' }}>
-                <span style={{
-                  fontFamily:    "'Mocha'",
-                  fontSize:      '0.65rem',
-                  letterSpacing: '0.25em',
-                  color:         LEMON_FAINT,
-                  textTransform: 'uppercase',
-                  marginBottom:  '8px',
-                }}>
-                  PILLARS
-                </span>
-                {pillarLinks.map(proj => {
-                  const mobileStyle = {
-                    fontFamily: "'Mocha'",
-                    fontSize:   '1.25rem',
-                    color:      location.pathname === `/work/${proj.slug}` ? LEMON : LEMON_DIM,
-                    transition: 'color 0.2s',
-                    textShadow: '0 1px 4px rgba(0, 0, 0, 0.5)',
-                  };
-                  const path = `/work/${proj.slug}`;
-                  const transition = diveTransitions[proj.slug];
-                  if (transition) {
-                    return (
-                      <a key={proj.id} href={path} style={mobileStyle} onClick={diveTo(path, transition)}>
-                        {proj.title}
-                      </a>
-                    );
-                  }
-                  return (
-                    <Link key={proj.id} to={path} style={mobileStyle}>
-                      {proj.title}
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <Link
-                to="/about"
-                style={{
-                  fontFamily:    "'Mocha'",
-                  fontSize:      '2.2rem',
-                  fontWeight:    400,
-                  letterSpacing: '0.1em',
-                  color:         isActive('/about') ? LEMON : LEMON_DIM,
-                  textShadow:    '0 1px 4px rgba(0, 0, 0, 0.5)',
-                }}
-              >
-                ABOUT
-              </Link>
+              <span style={{
+                fontFamily:    "'Inter', sans-serif",
+                fontSize:      '0.7rem',
+                letterSpacing: '0.25em',
+                color:         INK_FAINT,
+                textTransform: 'uppercase',
+                marginBottom:  '8px',
+              }}>
+                Stages
+              </span>
+              {[...pillarLinks.map(proj => ({ proj, path: `/work/${proj.slug}`, title: proj.title })), { path: '/about', title: 'About' }].map(({ proj, path, title }) => {
+                const active = isActive(path);
+                const mobileStyle = {
+                  fontFamily: SERIF,
+                  fontSize:   '1.6rem',
+                  color:      active ? INK : INK_DIM,
+                  fontStyle:  active ? 'italic' : 'normal',
+                };
+                const transition = proj && diveTransitions[proj.slug];
+                return transition ? (
+                  <a key={path} href={path} style={mobileStyle} onClick={diveTo(path, transition)}>{title}</a>
+                ) : (
+                  <Link key={path} to={path} style={mobileStyle}>{title}</Link>
+                );
+              })}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 640px) {
+        @media (max-width: 860px) {
           .desktop-nav { display: none !important; }
           .mobile-hamburger { display: flex !important; }
         }

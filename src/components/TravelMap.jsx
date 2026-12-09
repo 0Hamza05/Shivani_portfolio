@@ -193,6 +193,7 @@ export default function TravelMap() {
           min-height: 200px;
         }
         .travel-label {
+          font-family: 'Inter', sans-serif;
           font-size: 0.52rem;
           letter-spacing: 0.13em;
           padding: 4px 2px;
@@ -236,9 +237,28 @@ export default function TravelMap() {
             width: "100%",
             height: "100%",
             objectFit: "contain",
-            opacity: 0.72,
-            filter: "brightness(0) saturate(100%) invert(86%) sepia(90%) saturate(850%) brightness(97%)",
+            // The <img> only sizes the map (pin maths reads its box); the
+            // visible land is the masked layer below, tinted warm sand to
+            // sit on the cream page instead of the old bright yellow.
+            opacity: 0,
             display: "block",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundColor: "#d6c2a3",
+            WebkitMaskImage: "url(/maps/world-map.svg)",
+            maskImage: "url(/maps/world-map.svg)",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            pointerEvents: "none",
           }}
         />
 
@@ -259,7 +279,7 @@ export default function TravelMap() {
                 key={i}
                 cx={px.x} cy={px.y}
                 r={1.4 + t * 1.6}
-                fill="#7EB8F7"
+                fill="#1e3a8a"
                 opacity={t * 0.8}
               />
             );
@@ -274,8 +294,8 @@ export default function TravelMap() {
             top:  planePixel ? `${planePixel.y}px` : `${planePosition.y}%`,
             transform: `translate(-50%, -50%) rotate(${planeAngle}deg)`,
             fontSize: "2.1rem",
-            color: "#7EB8F7",
-            filter: "drop-shadow(0 0 8px rgba(126,184,247,0.70))",
+            color: "#1e3a8a",
+            filter: "drop-shadow(0 2px 4px rgba(30,58,138,0.25))",
             zIndex: 50,
             pointerEvents: "none",
           }}

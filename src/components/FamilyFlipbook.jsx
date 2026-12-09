@@ -207,7 +207,7 @@ function CoverHalf({ side }) {
 
           {/* Title */}
           <div style={{
-            fontFamily:    "'Mocha', serif",
+            fontFamily:    "'EB Garamond', serif",
             fontSize:      'clamp(1.9rem, 3.8vw, 2.9rem)',
             fontWeight:    400,
             color:         'rgba(255,240,245,0.96)',

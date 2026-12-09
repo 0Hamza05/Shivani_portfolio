@@ -72,8 +72,8 @@ export const projects = [
   },
   {
     id: 6,
-    slug: 'holi-deloite',
-    title: 'Holi Deloitte:\nColoring the Room',
+    slug: 'holi-deloitte',
+    title: 'Holi Deloitte: Colouring the Room',
     category: 'Stage 6',
     cover: '/images/holi-deloitte/optimised/holi-deloitte-op-1.webp',
     gridImages: [
@@ -224,7 +224,7 @@ export const projects = [
       '/images/dance/dance-5.webp',
       '/images/dance/dance-6.mp4',
     ],
-    description: "What means hand-eye coordination to some means soul food for me. DANCE.\n\nDance has been part of my existence since I believe I could walk. Strongly encouraged by my parents to learn a disciplined and difficult dance form, I began learning Kathak (An indian classical dance form). This dance form is beyond coordination; it is a prayer to Lord Shiva (from whom I get my name). From strict back posture to feet syncing with tabla beats at over 8times the speed, the neck following your arms and sometimes not, and the face emoting not less than an actor - it has it all. \n\nAt 10, I played sports in school and came back ever excited to go to my dance class. My teacher was ever warm and beautiful, always making me feel like the best of the lot. Well, i also have my exam certificates to prove my distinction!\n\nAs an overthinker, worrier and bearer of all the stress in the world, this one place felt like a sanctuary. Music beats lowered my mind, and worries hid behind the emotion of the performance, as I grew up.\n\nMy commitment to this dance lasts beyond the class and beyond India. During my time at Warwick, I was the president of the Indian Classical Dance Society, and after uni, I signed up as a Kathak teacher on Superprof. "
+    description: "What means hand-eye coordination to some means soul food for me. DANCE.\n\nDance has been part of my existence since I believe I could walk. Strongly encouraged by my parents to learn a disciplined and difficult dance form, I began learning Kathak (an Indian classical dance form). This dance form is beyond coordination; it is a prayer to Lord Shiva (from whom I get my name). From strict back posture to feet syncing with tabla beats at over 8 times the speed, the neck following your arms and sometimes not, and the face emoting not less than an actor - it has it all. \n\nAt 10, I played sports in school and came back ever excited to go to my dance class. My teacher was always warm and beautiful, always making me feel like the best of the lot. Well, I also have my exam certificates to prove my distinction!\n\nAs an overthinker, worrier and bearer of all the stress in the world, this one place felt like a sanctuary. Music beats lowered my mind, and worries hid behind the emotion of the performance, as I grew up.\n\nMy commitment to this dance lasts beyond the class and beyond India. During my time at Warwick, I was the president of the Indian Classical Dance Society, and after uni, I signed up as a Kathak teacher on Superprof. "
   },
   {
     id: 12,
@@ -330,7 +330,7 @@ export const projects = [
   },
   {
     id: 16,
-    slug: 'acess-pass',
+    slug: 'access-pass',
     title: 'Access Pass',
     category: 'Stage 16',
     cover: '/images/acess-pass/optimised/access-pass-op-1.webp',
@@ -520,7 +520,7 @@ export const projects = [
   },
   {
     id: 16,
-    slug: 'acess-pass',
+    slug: 'access-pass',
     title: 'Access Pass',
     category: 'Stage 16',
     cover: '/images/acess-pass/optimised/access-pass-op-1.webp',

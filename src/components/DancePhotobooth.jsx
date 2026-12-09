@@ -93,7 +93,7 @@ export default function DancePhotobooth() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             {paragraphs.map((p, i) => (
-              <p key={i} style={{ margin: '0 0 1.15em', maxWidth: 820, fontFamily: "'EB Garamond', serif", fontSize: 'clamp(1rem, 1.4vw, 1.16rem)', lineHeight: 1.85, color: INK_DIM }}>
+              <p key={i} style={{ margin: '0 0 1.15em', maxWidth: 820, fontFamily: "'EB Garamond', serif", fontSize: 'clamp(1.1rem, 1.3vw, 1.2rem)', lineHeight: 1.75, color: 'var(--fg-body)' }}>
                 {p}
               </p>
             ))}

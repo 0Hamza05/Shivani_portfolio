@@ -478,8 +478,8 @@ function StoryModal({ item, onClose }) {
           border: 'none', background: 'rgba(255,255,255,0.9)', color: INK, fontSize: '1.4rem', lineHeight: 1,
           cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(60,40,20,0.2)',
         }}>×</button>
-        <div style={{ width: '100%', height: 'clamp(220px, 34vh, 330px)', overflow: 'hidden', borderRadius: '20px 20px 0 0' }}>
-          <img src={item.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ width: '100%', display: 'flex', justifyContent: 'center', background: 'rgba(69, 42, 35, 0.06)', overflow: 'hidden', borderRadius: '20px 20px 0 0' }}>
+          <img src={item.image} alt={p.title} style={{ display: 'block', maxWidth: '100%', maxHeight: '55vh', width: 'auto', height: 'auto', objectFit: 'contain' }} />
         </div>
         <div style={{ padding: 'clamp(24px, 4vw, 40px)' }}>
           <h2 style={{ margin: '0 0 14px', fontFamily: "'Cote Lumiere'", fontWeight: 400, fontSize: 'clamp(1.9rem, 4.5vw, 2.9rem)', color: INK, lineHeight: 1 }}>{p.title}</h2>
