@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { projects } from '../data/projects';
+import gridThumbs from '../data/gridThumbs.json';
 import { useLondonTransition } from '../components/LondonTransitionOverlay';
 import { useDanceTransition } from '../components/DanceTransitionOverlay';
 import { useTravelTransition } from '../components/TravelTransitionOverlay';
@@ -88,7 +89,7 @@ function PhotoCard({ photo, eager }) {
     />
   ) : (
     <img
-      src={photo.imgUrl}
+      src={gridThumbs[photo.imgUrl] || photo.imgUrl}
       alt={photo.project.title}
       draggable={false}
       loading={eager ? 'eager' : 'lazy'}
