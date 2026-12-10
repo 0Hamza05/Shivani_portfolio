@@ -8,10 +8,11 @@ import { useTravelTransition } from './TravelTransitionOverlay';
 import { useUniversityTransition } from './UniversityTransitionOverlay';
 
 // ─── Color tokens ─────────────────────────────────────────────────────────────
-// Cream bar, dark ink — the nav should sit quietly and let the photos lead.
-const INK       = 'var(--fg)';
-const INK_DIM   = 'rgba(17, 17, 17, 0.62)';
-const INK_FAINT = 'rgba(17, 17, 17, 0.45)';
+// Navy bar, cream ink.
+const NAVY      = '#1b2a4e';
+const INK       = '#f8ecdf';
+const INK_DIM   = 'rgba(248, 236, 223, 0.78)';
+const INK_FAINT = 'rgba(248, 236, 223, 0.6)';
 const SERIF     = "'EB Garamond', serif";
 
 // ─── Pillars ──────────────────────────────────────────────────────────────────
@@ -64,7 +65,7 @@ export default function Navbar() {
     textTransform:   'uppercase',
     whiteSpace:      'nowrap',
     color:           active ? INK : INK_DIM,
-    borderBottom:    active ? '1px solid var(--fg)' : '1px solid transparent',
+    borderBottom:    active ? `1px solid ${INK}` : '1px solid transparent',
     padding:         '4px 2px 2px',
   });
 
@@ -87,10 +88,9 @@ export default function Navbar() {
           alignItems:      'center',
           justifyContent:  'space-between',
           padding:         '0 32px',
-          backgroundColor: 'oklch(93% 0.025 58 / 0.92)',
-          backdropFilter:  'blur(8px)',
-          borderBottom:    scrolled ? '1px solid rgba(17, 17, 17, 0.12)' : '1px solid rgba(17, 17, 17, 0.06)',
-          boxShadow:       scrolled ? '0 4px 18px rgba(69, 42, 35, 0.08)' : 'none',
+          backgroundColor: NAVY,
+          borderBottom:    '1px solid rgba(248, 236, 223, 0.12)',
+          boxShadow:       scrolled ? '0 4px 18px rgba(27, 42, 78, 0.25)' : 'none',
           transition:      'box-shadow 0.4s ease, border-color 0.4s ease',
         }}
       >
@@ -181,7 +181,7 @@ export default function Navbar() {
               left:            0,
               right:           0,
               bottom:          0,
-              backgroundColor: 'var(--bg)',
+              backgroundColor: NAVY,
               zIndex:          99,
               display:         'flex',
               flexDirection:   'column',
