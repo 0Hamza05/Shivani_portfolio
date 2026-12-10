@@ -237,28 +237,9 @@ export default function TravelMap() {
             width: "100%",
             height: "100%",
             objectFit: "contain",
-            // The <img> only sizes the map (pin maths reads its box); the
-            // visible land is the masked layer below, tinted warm sand to
-            // sit on the cream page instead of the old bright yellow.
-            opacity: 0,
+            opacity: 0.72,
+            filter: "brightness(0) saturate(100%) invert(86%) sepia(90%) saturate(850%) brightness(97%)",
             display: "block",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: "#d6c2a3",
-            WebkitMaskImage: "url(/maps/world-map.svg)",
-            maskImage: "url(/maps/world-map.svg)",
-            WebkitMaskSize: "contain",
-            maskSize: "contain",
-            WebkitMaskRepeat: "no-repeat",
-            maskRepeat: "no-repeat",
-            WebkitMaskPosition: "center",
-            maskPosition: "center",
-            pointerEvents: "none",
           }}
         />
 
