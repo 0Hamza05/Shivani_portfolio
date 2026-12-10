@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 // Filename contains spaces on disk — URL-encode them.
 const DANCE_VIDEO = '/images/dance/dance%20transition%20vid.mp4';
-const PLAY_MS      = 2000; // play the clip for exactly 2s
+const PLAY_MS      = 1400; // how long the clip plays
 const FADE_IN_MS   = 240;
 const FADE_OUT_MS  = 420;
 
@@ -70,7 +70,7 @@ export function DanceTransitionProvider({ children }) {
 
     if (v && v.readyState < 3) {
       v.addEventListener('canplay', beginPlayback, { once: true });
-      schedule(beginPlayback, 900); // safety net for a stalled load
+      schedule(beginPlayback, 500); // safety net for a stalled load
     } else {
       beginPlayback();
     }

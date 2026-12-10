@@ -91,10 +91,10 @@ export function TravelTransitionProvider({ children }) {
     document.body.classList.add('tt-boarding');
 
     // Route swaps behind the board while the flaps are still settling.
-    schedule(() => navigate(to), 900);
+    schedule(() => navigate(to), 600);
     // Board holds, then lifts away.
-    schedule(() => { setLeaving(true); document.body.classList.remove('tt-boarding'); }, 2100);
-    schedule(() => { setActive(false); activeRef.current = false; }, 2800);
+    schedule(() => { setLeaving(true); document.body.classList.remove('tt-boarding'); }, 1200);
+    schedule(() => { setActive(false); activeRef.current = false; }, 1850);
   }, []);
 
   return (
@@ -136,11 +136,11 @@ export function TravelTransitionProvider({ children }) {
           </motion.div>
 
           {/* main split-flap word */}
-          <FlapWord text="TRAVEL" base={380} step={135} size="lg" active={active && !leaving} />
+          <FlapWord text="TRAVEL" base={200} step={90} size="lg" active={active && !leaving} />
 
           {/* status line */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px,2vw,20px)', marginTop: 2 }}>
-            <FlapWord text="NOW BOARDING" base={560} step={80} size="sm" active={active && !leaving} />
+            <FlapWord text="NOW BOARDING" base={300} step={45} size="sm" active={active && !leaving} />
           </div>
 
           {/* blinking gate marker */}

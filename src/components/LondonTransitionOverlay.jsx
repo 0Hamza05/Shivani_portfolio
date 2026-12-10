@@ -2,9 +2,9 @@ import { createContext, useCallback, useContext, useRef, useState } from 'react'
 import { motion } from 'framer-motion';
 
 const TUBE_VIDEO    = '/london%20tube.mp4';
-const TUBE_CLIP_MS  = 1000; // how much of the clip is ever allowed to play
+const TUBE_CLIP_MS  = 800; // how much of the clip is ever allowed to play
 const EXIT_MS       = 550;  // current page sliding out left
-const ENTER_MS      = 1200; // destination sliding in from the right — slow, visible glide
+const ENTER_MS      = 700;  // destination sliding in from the right
 const VIDEO_FADE_MS = 320;
 
 const LondonTransitionContext = createContext(null);
@@ -104,7 +104,7 @@ export function LondonTransitionProvider({ children }) {
       v.addEventListener('canplay', () => { videoReady = true; startClip(); }, { once: true });
     }
     // Safety net: never let a stalled/slow load hang the transition.
-    schedule(() => { videoReady = true; startClip(); }, 1600);
+    schedule(() => { videoReady = true; startClip(); }, 900);
   }, []);
 
   return (

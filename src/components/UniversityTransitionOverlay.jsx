@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 
 // ─── University "cap toss" transition ───────────────────────────────────────
 // The graduation cap-throwing clip fills the whole screen (the portrait clip is
-// tiled side by side to cover the width). After ~1.5s — the cap toss — the video
+// tiled side by side to cover the width). After ~1s — the cap toss — the video
 // launches upward off the top while the University page slides up into view.
 
 const CAP_VIDEO = '/images/university/uni-1.mp4';
 const VIDEO_AR  = 720 / 1280;   // portrait clip aspect (w/h)
-const PLAY_MS   = 1500;         // how long the clip plays before it launches up
-export const SLIDE_MS = 950;    // upward launch of video + page — exported so
+const PLAY_MS   = 1000;         // how long the clip plays before it launches up
+export const SLIDE_MS = 800;    // upward launch of video + page — exported so
                                  // UniversityPuzzle can hold its own entrance
                                  // until this reveal has actually finished.
 // Class the transition adds to <body> for exactly the SLIDE_MS window while
@@ -65,7 +65,7 @@ export function UniversityTransitionProvider({ children }) {
     }, SLIDE_MS + 60);
   }, []);
 
-  // Start the ~1.5s countdown once the clip is actually playing.
+  // Start the ~1s countdown once the clip is actually playing.
   const armTimer = useCallback(() => {
     if (timedRef.current) return;
     timedRef.current = true;
@@ -89,7 +89,7 @@ export function UniversityTransitionProvider({ children }) {
 
     // Fallback in case the clip never fires "playing".
     schedule(() => armTimer(), 400);
-    schedule(() => launch(), PLAY_MS + 2200);
+    schedule(() => launch(), PLAY_MS + 600);
   }, [launch, armTimer]);
 
   // Start every tiled copy once mounted.
@@ -98,6 +98,7 @@ export function UniversityTransitionProvider({ children }) {
     videosRef.current.forEach(v => {
       if (!v) return;
       v.src = CAP_VIDEO;
+      v.defaultPlaybackRate = v.playbackRate = 1.5; // fit the cap toss into PLAY_MS
       v.currentTime = 0;
       const p = v.play();
       if (p && p.catch) p.catch(() => {});
@@ -117,7 +118,7 @@ export function UniversityTransitionProvider({ children }) {
         /* 100vh (a fixed viewport-height offset), not 100% — #main-wrap's own
            content height can be taller than one screen, and translateY(100%)
            would then travel further than the viewport, burning most of the
-           950ms before any content — including the puzzle's fly-in — is
+           slide time before any content — including the puzzle's fly-in — is
            actually visible. A fixed vh offset always reveals from the first
            frame of the rise. */
         body.ut-below #main-wrap { transform: translateY(100vh); transition: none; }
