@@ -585,6 +585,7 @@ export const projects = [
   {
     id: 19,
     slug: 'podcast',
+    noPage: true, // home-grid tile only, no /work page
     title: 'Podcast',
     category: 'Stage 19',
     cover: '/images/podcast/optimised/podcast-op-1.webp',
@@ -597,6 +598,7 @@ export const projects = [
   {
     id: 20,
     slug: 'uni-link',
+    noPage: true, // home-grid tile only, no /work page
     title: 'Uni Link',
     category: 'Stage 20',
     cover: '/images/university/optimised/uni-op-2.webp',

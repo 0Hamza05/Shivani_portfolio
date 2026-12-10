@@ -1,4 +1,5 @@
 import { projects } from '../data/projects';
+import NotFound from './NotFound';
 import { useEffect, useState, useRef, useId } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -593,13 +594,8 @@ export default function ProjectDetail() {
     }
   }, [project?.redirectUrl]);
 
-  if (!project) {
-    return (
-      <main style={{ paddingTop: 'calc(var(--nav-h) + 100px)', textAlign: 'center', minHeight: '100vh' }}>
-        <p style={{ marginBottom: '24px', fontFamily: "'EB Garamond', serif", fontSize: '1.5rem' }}>Blog not found.</p>
-        <Link to="/" style={{ fontSize: '0.8rem', letterSpacing: '0.15em', borderBottom: '1px solid var(--fg)', paddingBottom: '2px' }}>RETURN TO GALLERY</Link>
-      </main>
-    );
+  if (!project || project.noPage) {
+    return <NotFound />;
   }
 
   if (project.slug === 'family') {
@@ -734,7 +730,7 @@ export default function ProjectDetail() {
             marginBottom: '32px'
           }}
         >
-          {project.description.split('\n').map((paragraph, index) => (
+          {(project.description || '').split('\n').map((paragraph, index) => (
             paragraph.trim() ? <p key={index} style={{ marginBottom: '24px' }}>{paragraph}</p> : null
           ))}
         </motion.div>
@@ -750,7 +746,6 @@ export default function ProjectDetail() {
         {(() => {
           const relatedMap = {
             university: 'friends',
-            'uni-link': 'friends',
             // add more mappings as needed
           };
           const relatedSlug = relatedMap[project.slug];

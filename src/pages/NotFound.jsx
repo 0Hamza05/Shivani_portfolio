@@ -22,7 +22,7 @@ export default function NotFound() {
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
         <h1 style={{ fontFamily: "'Cote Lumiere', serif", fontWeight: 'normal', fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', lineHeight: 1.1, marginBottom: '20px' }}>
-          Lost page
+          Page not found
         </h1>
         <p style={{ fontFamily: "'EB Garamond', serif", fontSize: '1.35rem', color: 'var(--fg-dim)', maxWidth: '28rem', margin: '0 auto 36px' }}>
           This page isn't part of the story. The rest of it is just a click away.
